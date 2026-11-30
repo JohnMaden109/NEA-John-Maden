@@ -428,7 +428,7 @@ class Board:
 class Game:
     def __init__(self):
         self.board = Board()
-        self.turn = 'white'
+        self.turn = 'black'
         self.run = True
         self.timewhite = 1800
         self.timeblack = 1800
