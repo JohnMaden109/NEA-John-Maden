@@ -113,29 +113,29 @@ class Knight(Piece):
             self.icon = '♘'
 
     def legalmove(self, newrow, newcolumn, grid):
-        x = [1,2,2,1,-1,-2,-2,-1]
-        y = [2,1,-1,-2,-2,-1,1,2]
+        if not (0 <= newrow < len(grid) and 0 <= newcolumn < len(grid[0])):
+            return False
 
-        for i in range(BOARD_SIZE):
+        x = [1, 2, 2, 1, -1, -2, -2, -1]
+        y = [2, 1, -1, -2, -2, -1, 1, 2]
+
+        for i in range(len(x)):
             possiblex = self.row + x[i]
             possibley = self.column + y[i]
 
             if newrow == possiblex and newcolumn == possibley:
-
                 targetsquare = grid[newrow][newcolumn]
 
                 if targetsquare == ' ' or targetsquare.colour != self.colour:
-                    try:
-                        if targetsquare != self.colour:
-                            return True
-                    except:
-                        pass
                     return True
                 else:
                     print('Piece is in the way.')
                     return False
-                    
-            return False
+
+        return False
+
+
+        
 
 class Bishop(Piece):
     def __init__(self, colour, row, column):
@@ -428,7 +428,7 @@ class Board:
 class Game:
     def __init__(self):
         self.board = Board()
-        self.turn = 'black'
+        self.turn = 'white'
         self.run = True
         self.timewhite = 1800
         self.timeblack = 1800
