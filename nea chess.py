@@ -361,6 +361,10 @@ class Board:
             if i == 2 or i == BOARD_SIZE-3:
                 self.grid[0][i] = blackbishop
 
+        for i in range(BOARD_SIZE):
+            blackqueen = Queen('black',2,i)
+            self.grid[3][i] = blackqueen
+
         blackqueen = Queen('black',0,3)
         self.grid[0][3] = blackqueen    
 
